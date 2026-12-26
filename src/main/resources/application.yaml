@@ -1,3 +1,20 @@
 spring:
   application:
     name: premiodaresenha
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5433/premiodaresenha}
+    username: ${DB_USERNAME:premio}
+    password: ${DB_PASSWORD:premio}
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
